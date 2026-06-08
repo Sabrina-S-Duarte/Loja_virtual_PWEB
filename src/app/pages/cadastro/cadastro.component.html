@@ -1,0 +1,63 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2 class="pixel-title">Cadastro</h2>
+
+    @if (error()) {
+      <div class="error-msg">{{ error() }}</div>
+    }
+
+    <form (ngSubmit)="onCadastro()" class="auth-form">
+      <div class="form-group">
+        <label class="pixel-label" for="nome">Nome</label>
+        <input
+          id="nome"
+          type="text"
+          [(ngModel)]="nome"
+          name="nome"
+          placeholder="Seu nome"
+          class="pixel-input"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label class="pixel-label" for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="seu@email.com"
+          class="pixel-input"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label class="pixel-label" for="senha">Senha</label>
+        <input
+          id="senha"
+          type="password"
+          [(ngModel)]="senha"
+          name="senha"
+          placeholder="********"
+          class="pixel-input"
+          required>
+      </div>
+
+      <button
+        type="submit"
+        class="btn-pixel submit-btn"
+        [disabled]="loading()">
+        @if (loading()) {
+          Cadastrando...
+        } @else {
+          Cadastrar
+        }
+      </button>
+    </form>
+
+    <p class="auth-link">
+      Já tem conta?
+      <a routerLink="/login" class="link">Faça login</a>
+    </p>
+  </div>
+</div>

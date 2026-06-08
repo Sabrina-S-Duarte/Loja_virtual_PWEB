@@ -1,0 +1,38 @@
+<div class="sidebar-overlay" [class.open]="menuService.isSidebarOpen()" (click)="closeSidebar()"></div>
+<aside class="sidebar-container" [class.open]="menuService.isSidebarOpen()">
+  <div class="sidebar-header">
+    <button class="close-btn" (click)="closeSidebar()">X</button>
+  </div>
+  <nav class="sidebar-nav">
+    <a 
+      class="sidebar-item" 
+      routerLink="/" 
+      routerLinkActive="active" 
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeSidebar()">
+      <span class="label">Catálogo</span>
+    </a>
+
+    <a 
+      class="sidebar-item" 
+      routerLink="/" 
+      [queryParams]="{ categoria: 'Promoções' }"
+      routerLinkActive="active" 
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="closeSidebar()">
+      <span class="label" style="color: #ff6b6b;">Promoções</span>
+    </a>
+    
+    @for (cat of categoryService.categories(); track cat.id) {
+      <a 
+        class="sidebar-item" 
+        routerLink="/" 
+        [queryParams]="{ categoria: cat.nome }"
+        routerLinkActive="active" 
+        [routerLinkActiveOptions]="{ exact: false }"
+        (click)="closeSidebar()">
+        <span class="label">{{ cat.nome }}</span>
+      </a>
+    }
+  </nav>
+</aside>

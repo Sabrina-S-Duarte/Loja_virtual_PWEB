@@ -1,0 +1,12 @@
+/* Isso tira as margens "fantasmas" que o navegador coloca */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Impede que o site fique sambando para os lados */
+}
+
+/* Garante que o cálculo de tamanho ignore as bordas */
+* {
+  box-sizing: border-box;
+}

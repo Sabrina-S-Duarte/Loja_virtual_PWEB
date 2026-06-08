@@ -1,0 +1,71 @@
+<div class="cart-page">
+  <h2 class="pixel-title">🛒 Carrinho</h2>
+
+  @if (success()) {
+    <div class="success-card">
+      <h3 class="success-title">✅ Pedido Confirmado!</h3>
+      <p class="success-text">Seu pedido foi emitido com sucesso.</p>
+      <a routerLink="/pedidos" class="btn-pixel view-orders-btn">Ver Meus Pedidos</a>
+      <a routerLink="/" class="btn-pixel continue-btn">Continuar Comprando</a>
+    </div>
+  } @else if (cartService.items().length === 0) {
+    <div class="empty-cart">
+      <p class="pixel-text">Seu carrinho está vazio 😿</p>
+      <a routerLink="/" class="btn-pixel continue-btn">Ver Produtos</a>
+    </div>
+  } @else {
+    @if (error()) {
+      <div class="error-msg">{{ error() }}</div>
+    }
+
+    <div class="cart-items">
+      @for (item of cartService.items(); track item.productId) {
+        <div class="cart-item">
+          <div class="item-image">
+            @if (item.imagemUrl) {
+              <img [src]="item.imagemUrl" [alt]="item.nome">
+            } @else {
+              <div class="no-image">🎮</div>
+            }
+          </div>
+          <div class="item-details">
+            <h3 class="item-name">{{ item.nome }}</h3>
+            <p class="item-price">R$ {{ item.preco | number:'1.2-2' }}</p>
+          </div>
+          <div class="item-quantity">
+            <button class="qty-btn" (click)="decrementar(item.productId)">-</button>
+            <span class="qty-value">{{ item.quantidade }}</span>
+            <button class="qty-btn" [disabled]="item.quantidade >= item.estoque" (click)="incrementar(item.productId)">+</button>
+          </div>
+          <div class="item-subtotal">
+            <p class="subtotal-label">Subtotal</p>
+            <p class="subtotal-value">R$ {{ item.preco * item.quantidade | number:'1.2-2' }}</p>
+          </div>
+          <button class="remove-btn" (click)="remover(item.productId)">✕</button>
+        </div>
+      }
+    </div>
+
+    <div class="cart-summary">
+      <div class="total-row">
+        <span class="total-label">Total:</span>
+        <span class="total-value">R$ {{ cartService.total() | number:'1.2-2' }}</span>
+      </div>
+
+      @if (!authService.isLoggedIn()) {
+        <p class="login-warning">⚠️ Faça <a routerLink="/login" class="link">login</a> para finalizar a compra</p>
+      }
+
+      <button
+        class="btn-pixel confirm-btn"
+        [disabled]="loading() || !authService.isLoggedIn()"
+        (click)="confirmarCompra()">
+        @if (loading()) {
+          Processando...
+        } @else {
+          Confirmar Compra
+        }
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.navbar {
+  background-color: #ffcad4;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-bottom: 4px solid #000;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+.logo-container {
+  cursor: pointer;
+}
+
+.logo-img {
+  height: 80px;
+  width: auto;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 500px;
+  margin: 0 20px;
+  border: 4px solid #000;
+  background: #fff;
+  height: 40px;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 10px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  width: 100%;
+}
+
+.search-btn {
+  background: transparent;
+  border: none;
+  border-left: 4px solid #000;
+  cursor: pointer;
+  height: 100%;
+  padding: 0 10px;
+  font-size: 16px;
+}
+
+.search-btn:hover {
+  background: #f0f0f0;
+}
+
+.menu-icon {
+  display: flex;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  z-index: 101;
+}
+
+.menu-icon span {
+  width: 28px;
+  height: 4px;
+  background: #000;
+  display: block;
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+}
+
+.btn-pixel {
+  border: 3px solid #000;
+  padding: 6px 14px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+  text-decoration: none;
+  color: #000;
+  background: #fff;
+}
+
+.btn-pixel:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+}
+
+.btn-pixel:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+.login {
+  background-color: #b9fbc0;
+}
+
+.cadastrar {
+  background-color: #cfbaf0;
+}
+
+.admin-btn {
+  background-color: #ffeaa7;
+}
+
+.pedidos-btn {
+  background-color: #d0f4ff;
+}
+
+.perfil-btn {
+  background-color: #a29bfe;
+  color: #fff;
+}
+
+.logout-btn {
+  background-color: #ff6b6b;
+  color: #fff;
+}
+
+.user-name {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 9px;
+  color: #000;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fav-container {
+  margin-right: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.fav-container:hover {
+  transform: scale(1.1);
+}
+
+.fav-container {
+  position: relative;
+}
+
+.fav-count {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: #ffcad4;
+  color: #000;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+}
+
+.heart-icon {
+  height: 28px;
+  width: auto;
+}
+
+.cart-container {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.carrinho {
+  width: 45px;
+  height: auto;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: #ff6b6b;
+  color: #fff;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 8px 12px;
+    flex-wrap: nowrap;
+  }
+
+  .menu-icon {
+    display: flex;
+  }
+
+  .logo-img {
+    height: 50px;
+  }
+
+  .nav-controls {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffcad4;
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 4px solid #000;
+    gap: 15px;
+    z-index: 100;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  }
+
+  .nav-controls.open {
+    display: flex;
+  }
+
+  .auth-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .auth-buttons .btn-pixel {
+    width: 100%;
+    text-align: center;
+  }
+
+  .user-name {
+    text-align: center;
+    max-width: none;
+  }
+
+  .user-actions {
+    justify-content: center;
+  }
+}

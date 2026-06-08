@@ -1,0 +1,45 @@
+<header class="navbar">
+  <div class="menu-icon" (click)="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="logo-container" routerLink="/" (click)="closeMenu()">
+    <img src="logo-titulo.png" alt="Gato no Cartucho" class="logo-img">
+  </div>
+
+  <div class="search-container">
+    <input type="text" class="search-input" placeholder="Pesquisar..." [(ngModel)]="searchTerm" (keyup.enter)="onSearch()">
+    <button class="search-btn" (click)="onSearch()">🔎</button>
+  </div>
+
+  <nav class="nav-controls" [class.open]="menuOpen()">
+    <div class="auth-buttons">
+      @if (!authService.isLoggedIn()) {
+        <button class="btn-pixel login" routerLink="/login" (click)="closeMenu()">Login</button>
+        <button class="btn-pixel cadastrar" routerLink="/cadastro" (click)="closeMenu()">Cadastrar</button>
+      } @else {
+        <button class="btn-pixel perfil-btn user-name" routerLink="/perfil" (click)="closeMenu()">👤 {{ authService.user()?.nome }}</button>
+        @if (authService.isAdmin()) {
+          <button class="btn-pixel admin-btn" routerLink="/admin" (click)="closeMenu()">Produtos</button>
+        } @else {
+          <button class="btn-pixel pedidos-btn" routerLink="/pedidos" (click)="closeMenu()">Meus Pedidos</button>
+        }
+        <button class="btn-pixel logout-btn" (click)="logout()">Sair</button>
+      }
+    </div>
+    <div class="user-actions">
+      @if (!authService.isAdmin()) {
+        <div class="fav-container" routerLink="/favoritos" (click)="closeMenu()">
+          <img src="favoritos-logo.png" class="heart-icon" alt="Favoritos">
+          <span class="fav-count">{{ favoriteService.count() }}</span>
+        </div>
+      }
+      <div class="cart-container" routerLink="/carrinho" (click)="closeMenu()">
+        <img src="carrinho-logo.png" class="carrinho" alt="Carrinho">
+        <span class="cart-count">{{ cartService.count() }}</span>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 40px 20px;
+  background: linear-gradient(to right, #b9fbc0, #cfbaf0, #d0f4ff);
+  border-top: 4px solid #000;
+  font-family: 'Press Start 2P', cursive;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-title {
+  font-size: 14px;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons .social-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.social-icons .social-img:hover {
+  transform: scale(1.1);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links li a {
+  text-decoration: none;
+  color: #000;
+  font-size: 10px;
+  transition: color 0.2s ease;
+}
+
+.footer-links li a:hover {
+  color: #6c5ce7;
+  text-decoration: underline;
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

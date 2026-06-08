@@ -1,0 +1,75 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2 class="pixel-title">👤 Meu Perfil</h2>
+
+    @if (error()) {
+      <div class="error-msg">{{ error() }}</div>
+    }
+
+    @if (success()) {
+      <div class="success-msg">{{ success() }}</div>
+    }
+
+    <form (ngSubmit)="onSave()" class="auth-form">
+      <div class="form-group">
+        <label class="pixel-label" for="nome">Nome</label>
+        <input
+          id="nome"
+          type="text"
+          [(ngModel)]="nome"
+          name="nome"
+          class="pixel-input"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label class="pixel-label" for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          class="pixel-input"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label class="pixel-label" for="senha">Nova Senha (Opcional)</label>
+        <input
+          id="senha"
+          type="password"
+          [(ngModel)]="senha"
+          name="senha"
+          placeholder="Deixe em branco para não alterar"
+          class="pixel-input">
+      </div>
+
+      <button
+        type="submit"
+        class="btn-pixel submit-btn"
+        [disabled]="loading()">
+        @if (loading()) {
+          Salvando...
+        } @else {
+          Salvar Alterações
+        }
+      </button>
+    </form>
+
+    <div class="danger-zone">
+      <h3 class="danger-title">Zona de Perigo</h3>
+      
+      @if (!showConfirmDelete()) {
+        <button class="btn-pixel delete-btn" (click)="confirmarDeletarConta()">Deletar Conta</button>
+      } @else {
+        <div class="confirm-box">
+          <p class="pixel-text-small">Tem certeza? Esta ação não pode ser desfeita e você perderá seus pedidos.</p>
+          <div class="confirm-actions">
+            <button class="btn-pixel confirm-delete-btn" (click)="deletarConta()" [disabled]="loading()">Sim, Deletar</button>
+            <button class="btn-pixel cancel-btn" (click)="cancelarDeletar()" [disabled]="loading()">Cancelar</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

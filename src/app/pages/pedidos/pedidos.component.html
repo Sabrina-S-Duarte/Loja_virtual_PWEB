@@ -1,0 +1,39 @@
+<div class="pedidos-page">
+  <h2 class="pixel-title">📋 Meus Pedidos</h2>
+
+  @if (loading()) {
+    <p class="pixel-text">Carregando pedidos...</p>
+  } @else if (orders().length === 0) {
+    <div class="empty-orders">
+      <p class="pixel-text">Você ainda não fez nenhum pedido.</p>
+      <a routerLink="/" class="btn-pixel continue-btn">Ver Produtos</a>
+    </div>
+  } @else {
+    <div class="orders-list">
+      @for (order of orders(); track order.id) {
+        <div class="order-card">
+          <div class="order-header">
+            <span class="order-id">Pedido #{{ order.id }}</span>
+            <span class="order-status">{{ getStatusLabel(order.status) }}</span>
+          </div>
+          <div class="order-date">
+            {{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}
+          </div>
+          <div class="order-items">
+            @for (item of order.items; track item.productId) {
+              <div class="order-item">
+                <span class="oi-name">{{ item.nome }}</span>
+                <span class="oi-qty">x{{ item.quantidade }}</span>
+                <span class="oi-price">R$ {{ item.precoUnitario * item.quantidade | number:'1.2-2' }}</span>
+              </div>
+            }
+          </div>
+          <div class="order-total">
+            <span>Total:</span>
+            <span class="total-value">R$ {{ order.total | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

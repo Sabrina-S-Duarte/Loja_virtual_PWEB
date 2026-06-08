@@ -1,0 +1,51 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2 class="pixel-title">Login</h2>
+
+    @if (error()) {
+      <div class="error-msg">{{ error() }}</div>
+    }
+
+    <form (ngSubmit)="onLogin()" class="auth-form">
+      <div class="form-group">
+        <label class="pixel-label" for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="seu@email.com"
+          class="pixel-input"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label class="pixel-label" for="senha">Senha</label>
+        <input
+          id="senha"
+          type="password"
+          [(ngModel)]="senha"
+          name="senha"
+          placeholder="********"
+          class="pixel-input"
+          required>
+      </div>
+
+      <button
+        type="submit"
+        class="btn-pixel submit-btn"
+        [disabled]="loading()">
+        @if (loading()) {
+          Entrando...
+        } @else {
+          Entrar
+        }
+      </button>
+    </form>
+
+    <p class="auth-link">
+      Não tem conta?
+      <a routerLink="/cadastro" class="link">Cadastre-se</a>
+    </p>
+  </div>
+</div>

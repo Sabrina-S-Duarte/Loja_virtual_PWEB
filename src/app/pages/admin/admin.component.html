@@ -1,0 +1,234 @@
+<div class="admin-page">
+  <h2 class="pixel-title">⚙️ Painel Admin</h2>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button
+      class="tab-btn"
+      [class.active]="activeTab() === 'produtos'"
+      (click)="activeTab.set('produtos')">
+      Produtos
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="activeTab() === 'pedidos'"
+      (click)="activeTab.set('pedidos')">
+      Pedidos
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="activeTab() === 'categorias'"
+      (click)="activeTab.set('categorias')">
+      Categorias
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="error-msg">{{ error() }}</div>
+  }
+
+  @if (success()) {
+    <div class="success-msg">{{ success() }}</div>
+  }
+
+  @if (loading()) {
+    <p class="pixel-text">Carregando...</p>
+  } @else {
+    <!-- Tab: Produtos -->
+    @if (activeTab() === 'produtos') {
+      <div class="section">
+        <h3 class="section-title">
+          {{ editingId() ? '✏️ Editar Produto' : '➕ Novo Produto' }}
+        </h3>
+
+        <form (ngSubmit)="saveProduct()" class="product-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="pixel-label">Nome *</label>
+              <input type="text" [(ngModel)]="formNome" name="nome" class="pixel-input" required>
+            </div>
+            <div class="form-group">
+              <label class="pixel-label">Categorias</label>
+              <div class="custom-select-container">
+                <div class="custom-select-header pixel-input" (click)="toggleDropdown()">
+                  <span>{{ getCategoriasSelecionadas() }}</span>
+                  <span class="arrow">▼</span>
+                </div>
+                @if (isDropdownOpen()) {
+                  <div class="custom-select-dropdown">
+                    @for (cat of categoryService.categories(); track cat.id) {
+                      <label class="dropdown-item">
+                        <input type="checkbox" [checked]="formCategorias.includes(cat.nome)" (change)="toggleCategoria(cat.nome)">
+                        {{ cat.nome }}
+                      </label>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="pixel-label">Preço *</label>
+              <input type="number" [(ngModel)]="formPreco" name="preco" class="pixel-input" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label class="pixel-label">Preço Promocional</label>
+              <input type="number" [(ngModel)]="formPrecoPromocional" name="precoPromocional" class="pixel-input" step="0.01" placeholder="Opcional">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" style="flex: 2;">
+              <label class="pixel-label">URL da Imagem</label>
+              <div class="image-upload-row">
+                <input type="text" [(ngModel)]="formImagemUrl" name="imagemUrl" class="pixel-input url-input" placeholder="https://..." style="flex: 1;">
+                <label class="btn-pixel upload-btn" style="cursor: pointer; text-align: center;">
+                  @if (uploadingImage()) {
+                    ⏳...
+                  } @else {
+                    📁 Enviar
+                  }
+                  <input type="file" style="display: none;" accept="image/png, image/jpeg" (change)="uploadImage($event)" [disabled]="uploadingImage()">
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="pixel-label">Estoque</label>
+              <input type="number" [(ngModel)]="formEstoque" name="estoque" class="pixel-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="pixel-label">Descrição</label>
+            <textarea [(ngModel)]="formDescricao" name="descricao" class="pixel-input pixel-textarea" rows="3"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-pixel save-btn">
+              {{ editingId() ? 'Salvar' : 'Criar Produto' }}
+            </button>
+            @if (editingId()) {
+              <button type="button" class="btn-pixel cancel-btn" (click)="cancelEdit()">Cancelar</button>
+            }
+          </div>
+        </form>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">📦 Produtos Cadastrados ({{ products().length }})</h3>
+
+        @if (products().length === 0) {
+          <p class="pixel-text-small">Nenhum produto cadastrado.</p>
+        } @else {
+          <div class="table-container">
+            <table class="pixel-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Preço</th>
+                  <th>Estoque</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (product of products(); track product.id) {
+                  <tr>
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.nome }}</td>
+                    <td>R$ {{ product.preco | number:'1.2-2' }}</td>
+                    <td>{{ product.estoque }}</td>
+                    <td class="actions-cell">
+                      <button class="btn-pixel edit-btn" (click)="editProduct(product)">✏️</button>
+                      <button class="btn-pixel delete-btn" (click)="deleteProduct(product.id)">🗑️</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Tab: Pedidos -->
+    @if (activeTab() === 'pedidos') {
+      <div class="section">
+        <h3 class="section-title">📋 Todos os Pedidos ({{ orders().length }})</h3>
+
+        @if (orders().length === 0) {
+          <p class="pixel-text-small">Nenhum pedido registrado.</p>
+        } @else {
+          <div class="orders-list">
+            @for (order of orders(); track order.id) {
+              <div class="order-card">
+                <div class="order-header">
+                  <span class="order-id">Pedido #{{ order.id }}</span>
+                  <span class="order-user">{{ order.userName || ('User #' + order.userId) }}</span>
+                  <span class="order-status">{{ getStatusLabel(order.status) }}</span>
+                </div>
+                <div class="order-date">{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+                <div class="order-items">
+                  @for (item of order.items; track item.productId) {
+                    <div class="order-item">
+                      <span>{{ item.nome }} x{{ item.quantidade }}</span>
+                      <span>R$ {{ item.precoUnitario * item.quantidade | number:'1.2-2' }}</span>
+                    </div>
+                  }
+                </div>
+                <div class="order-total">
+                  Total: <strong>R$ {{ order.total | number:'1.2-2' }}</strong>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Tab: Categorias -->
+    @if (activeTab() === 'categorias') {
+      <section class="section">
+        <h3 class="section-title">Gerenciar Categorias</h3>
+        
+        <form (ngSubmit)="saveCategoria()" class="category-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="pixel-label">{{ editingCategoriaId() ? 'Editar Categoria' : 'Nome da Nova Categoria' }}</label>
+              <input type="text" [(ngModel)]="formNomeCategoria" name="nomeCategoria" class="pixel-input" placeholder="Ex: Acessórios" required>
+            </div>
+            <div class="form-actions" style="margin-top: auto; padding-bottom: 2px;">
+              <button type="submit" class="btn-pixel save-btn" [disabled]="!formNomeCategoria.trim()">{{ editingCategoriaId() ? 'Salvar' : 'Adicionar' }}</button>
+              @if (editingCategoriaId()) {
+                <button type="button" class="btn-pixel cancel-btn" (click)="cancelEditCategoria()">Cancelar</button>
+              }
+            </div>
+          </div>
+        </form>
+
+        <div class="table-container" style="margin-top: 20px;">
+          <table class="pixel-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (cat of categoryService.categories(); track cat.id) {
+                <tr>
+                  <td>{{ cat.id }}</td>
+                  <td>{{ cat.nome }}</td>
+                  <td class="actions-cell">
+                    <button class="btn-pixel edit-btn" (click)="editCategoria(cat)">✏️ Editar</button>
+                    <button class="btn-pixel delete-btn" (click)="deleteCategoria(cat.id)">🗑️ Deletar</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  }
+</div>

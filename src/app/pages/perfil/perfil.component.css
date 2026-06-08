@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* O mesmo estilo base das páginas de auth */
+.auth-page {
+  background-color: #d0f4ff;
+  min-height: calc(100vh - 110px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  background: #fff;
+  border: 4px solid #000;
+  box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.pixel-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 22px;
+  color: #000;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.error-msg {
+  background-color: #ffe0e0;
+  border: 3px solid #ff6b6b;
+  color: #c0392b;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 9px;
+  padding: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.success-msg {
+  background-color: #d4edda;
+  border: 3px solid #28a745;
+  color: #155724;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 9px;
+  padding: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pixel-label {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  color: #000;
+}
+
+.pixel-input {
+  border: 3px solid #000;
+  padding: 12px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pixel-input:focus {
+  border-color: #b9fbc0;
+  box-shadow: 4px 4px 0px rgba(185, 251, 192, 0.4);
+}
+
+.submit-btn {
+  background-color: #b9fbc0;
+  border: 3px solid #000;
+  padding: 14px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+  transition: all 0.15s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Danger Zone */
+.danger-zone {
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 3px dashed #ccc;
+}
+
+.danger-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  color: #ff6b6b;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.delete-btn {
+  background-color: #ff6b6b;
+  color: white;
+  border: 3px solid #000;
+  padding: 12px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+}
+
+.delete-btn:hover {
+  background-color: #e74c3c;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+}
+
+.confirm-box {
+  background: #fff3f3;
+  border: 3px solid #ff6b6b;
+  padding: 15px;
+  text-align: center;
+}
+
+.pixel-text-small {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  color: #c0392b;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.confirm-actions .btn-pixel {
+  flex: 1;
+  border: 3px solid #000;
+  padding: 10px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.confirm-delete-btn {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.cancel-btn {
+  background-color: #ddd;
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 20px 10px;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  .auth-card {
+    padding: 25px 20px;
+  }
+
+  .pixel-title {
+    font-size: 16px;
+  }
+
+  .pixel-input {
+    font-size: 9px;
+    padding: 10px;
+  }
+}

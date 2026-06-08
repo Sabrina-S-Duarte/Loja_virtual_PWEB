@@ -1,0 +1,47 @@
+<div class="favoritos-page">
+  <h2 class="pixel-title">💖 Meus Favoritos</h2>
+
+  @if (favoriteService.favorites().length === 0) {
+    <div class="empty-state">
+      <p class="pixel-text">Você ainda não tem nenhum favorito.</p>
+      <button class="btn-pixel continue-btn" routerLink="/">Explorar Catálogo</button>
+    </div>
+  } @else {
+    <div class="products-grid">
+      @for (product of favoriteService.favorites(); track product.id) {
+        <div class="product-card">
+          <!-- Favorite Bubble (Always Active here) -->
+          <button class="fav-bubble" (click)="removeFavorite(product)">
+            <img src="favoritos-logo.png" class="fav-icon-img" alt="Fav">
+          </button>
+
+          <div class="product-image-container" [routerLink]="['/produto', product.id]">
+            @if (product.imagemUrl) {
+              <img [src]="product.imagemUrl" [alt]="product.nome" class="product-img">
+            } @else {
+              <div class="placeholder-img">Sem Imagem</div>
+            }
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">{{ product.nome }}</h3>
+            
+            <div class="product-price">
+              @if (product.precoPromocional && product.precoPromocional > 0) {
+                <div class="price-row">
+                  <span class="old-price">R$ {{ product.preco | number:'1.2-2' }}</span>
+                  <span class="new-price">R$ {{ product.precoPromocional | number:'1.2-2' }}</span>
+                </div>
+              } @else {
+                <span class="normal-price">R$ {{ product.preco | number:'1.2-2' }}</span>
+              }
+            </div>
+
+            <button class="btn-pixel add-btn" (click)="addToCart(product)">
+              🛒 Comprar
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,62 @@
+@if (loading()) {
+  <div class="loading-msg"><p class="pixel-text">Carregando detalhes...</p></div>
+} @else if (product()) {
+  <div class="product-detail-container">
+    <div class="product-image-box">
+      @if (product()!.imagemUrl) {
+        <div class="image-wrapper">
+          <button 
+            class="fav-bubble" 
+            [class.active]="favoriteService.isFavorited(product()!.id)" 
+            (click)="toggleFavorite(product()!)">
+            <img [src]="favoriteService.isFavorited(product()!.id) ? 'favoritos-logo.png' : 'coração-pixel-art.png'" class="fav-icon-img" alt="Fav">
+          </button>
+          <img [src]="product()!.imagemUrl" [alt]="product()!.nome" class="detail-img">
+        </div>
+      } @else {
+        <div class="no-image"><span>🎮</span></div>
+      }
+    </div>
+    
+    <div class="product-info-box">
+      <h1 class="pixel-title detail-title">{{ product()!.nome }}</h1>
+      
+      <div class="categories-badges">
+        @for (cat of product()!.categoria.split(','); track cat) {
+          <span class="cat-badge">{{ cat.trim() }}</span>
+        }
+      </div>
+
+      <p class="pixel-text detail-desc">{{ product()!.descricao || 'Nenhuma descrição disponível para este produto.' }}</p>
+      
+      <div class="price-box">
+        @if (product()!.precoPromocional) {
+          <p class="pixel-text old-price">De: R$ {{ product()!.preco | number:'1.2-2' }}</p>
+          <p class="pixel-title new-price">Por: R$ {{ product()!.precoPromocional | number:'1.2-2' }}</p>
+        } @else {
+          <p class="pixel-title">R$ {{ product()!.preco | number:'1.2-2' }}</p>
+        }
+      </div>
+
+      <div class="action-box">
+        @if (product()!.estoque > 0) {
+          <p class="pixel-text stock-info">Em estoque: {{ product()!.estoque }}</p>
+          
+          @if (cartService.getQuantidade(product()!.id) === 0) {
+            <button class="btn-pixel add-cart-btn-large" (click)="addToCart(product()!)">
+              <span class="icon">🛒</span> Adicionar ao Carrinho
+            </button>
+          } @else {
+            <div class="cart-qty-controls-large">
+              <button class="btn-pixel qty-btn" (click)="cartService.atualizarQuantidade(product()!.id, cartService.getQuantidade(product()!.id) - 1)">-</button>
+              <span class="qty-text">{{ cartService.getQuantidade(product()!.id) }} no carrinho</span>
+              <button class="btn-pixel qty-btn" [disabled]="cartService.getQuantidade(product()!.id) >= product()!.estoque" (click)="addToCart(product()!)">+</button>
+            </div>
+          }
+        } @else {
+          <p class="out-of-stock-large">Produto Indisponível</p>
+        }
+      </div>
+    </div>
+  </div>
+}
